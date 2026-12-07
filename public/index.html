@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBC Senior School Management System — Kenya MoE / KICD / KNEC / PPADA</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-emblem">CBC</div>
+        <div>
+          <div class="brand-title">Senior School OS</div>
+          <div class="brand-sub">Grades 10–12 · Kenya CBE</div>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="compliance-pill">
+          <span class="dot-live"></span>
+          <span>KICD · KNEC · TSC · PPADA</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="page-title" class="page-title">Executive Overview</h1>
+          <span id="school-badge" class="badge badge-neutral">Loading school...</span>
+        </div>
+        <div class="topbar-right">
+          <div id="user-pill" class="user-pill hidden">
+            <span id="user-name" class="user-name"></span>
+            <span id="user-role" class="badge badge-emerald"></span>
+            <button id="switch-user-btn" class="btn btn-sm btn-ghost">Switch Role</button>
+          </div>
+          <button id="login-open-btn" class="btn btn-sm btn-primary hidden">Sign In</button>
+        </div>
+      </header>
+
+      <main id="view-container" class="view-container"></main>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2>Senior School Staff Sign In</h2>
+          <p class="muted">Role-based access controls enforce Principal, Deputy, Teacher, Bursar, Procurement & BOM approvals.</p>
+        </div>
+      </div>
+      <form id="login-form" class="form-stack">
+        <label>
+          <span>Quick Select Demo Role</span>
+          <select id="demo-role-select">
+            <option value="">-- Choose a role --</option>
+          </select>
+        </label>
+        <div class="grid-2">
+          <label>
+            <span>Username</span>
+            <input type="text" id="login-username" required placeholder="e.g. principal" />
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" id="login-password" required value="cbc2026!" />
+          </label>
+        </div>
+        <div id="login-error" class="alert alert-danger hidden"></div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Sign In to Portal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Generic Drawer / Modal for details & forms -->
+  <div id="detail-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2 id="detail-modal-title">Details</h2>
+        <button id="detail-modal-close" class="btn btn-sm btn-ghost">Close</button>
+      </div>
+      <div id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

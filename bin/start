@@ -1,0 +1,6 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+export CBC_PORT="${CBC_PORT:-4567}"
+echo "Starting CBC Senior School Management System on http://127.0.0.1:${CBC_PORT} ..."
+exec ruby "$ROOT_DIR/app/server.rb"
